@@ -1,0 +1,26 @@
+schema: 1
+name: permadel
+description: Permanently delete files and folders by overwriting them on disk.
+homepage: https://github.com/BogdanStamenovic/permadel
+tags: [cli, security, secure-delete, shred, privacy, python]
+install:
+  platforms: [linux, darwin, windows]
+  setup:
+    linux:
+      - python -m venv .venv
+      - .venv/bin/python -m pip install -e .
+    darwin:
+      - python -m venv .venv
+      - .venv/bin/python -m pip install -e .
+    windows:
+      - python -m venv .venv
+      - '.venv\Scripts\python.exe -m pip install -e .'
+  update:
+    linux: [.venv/bin/python -m pip install -e .]
+    darwin: [.venv/bin/python -m pip install -e .]
+    windows: ['.venv\Scripts\python.exe -m pip install -e .']
+  remove: []
+command:
+  linux: .venv/bin/permadel
+  darwin: .venv/bin/permadel
+  windows: '.venv\Scripts\permadel.exe'

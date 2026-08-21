@@ -199,6 +199,7 @@ def test_shred_path_not_found(tmp_path: Path) -> None:
         shred_path(tmp_path / "nope.txt")
 
 
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="no FIFOs on this platform")
 def test_shred_path_refuses_fifo(tmp_path: Path) -> None:
     fifo = tmp_path / "fifo"
     os.mkfifo(fifo)

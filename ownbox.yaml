@@ -24,3 +24,6 @@ command:
   linux: .venv/bin/permadel
   darwin: .venv/bin/permadel
   windows: '.venv\Scripts\permadel.exe'
+
+dependencies:
+  - python
